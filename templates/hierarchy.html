@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}
+Company Hierarchy
+{% endblock %}
+
+{% block content %}
+<style>
+    .teams-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .department-card {
+        border: 2px solid #0078d4;
+        border-radius: 12px;
+        background-color: #f0f8ff;
+        padding: 20px;
+        margin-bottom: 30px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        width: 90%;
+        max-width: 800px;
+    }
+
+    .department-title {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: #0078d4;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .tier-container {
+        margin-top: 20px;
+    }
+
+    .tier-title {
+        font-size: 1.2em;
+        font-weight: bold;
+        color: #333;
+        text-align: left;
+        margin-bottom: 10px;
+    }
+
+    .members-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .team-card {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        background-color: #fff;
+        text-align: center;
+        width: 180px;
+    }
+
+    .team-card h3 {
+        font-size: 1em;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .team-card p {
+        font-size: 0.9em;
+        color: #666;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .team-card {
+            width: 150px;
+        }
+
+        .department-title {
+            font-size: 1.5em;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .team-card {
+            width: 120px;
+        }
+
+        .department-title {
+            font-size: 1.3em;
+        }
+    }
+</style>
+
+<div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-2" style="margin-left:1vw ;">
+    <!-- Back button on the left -->
+    <a href="{{ url_for('staff_bp.ThinkStaff') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="fas fa-arrow-left me-1"></i> Back
+    </a>
+
+    <!-- Centered heading -->
+    <h1 class="display-5 mb-0 text-center flex-grow-1">Organisation Chart</h1>
+
+    <!-- Placeholder to balance the layout -->
+    <div style="width: 90px;"></div>
+</div>
+<div class="teams-container">
+    {% for tree in trees %}
+    <div class="department-card">
+        <div class="department-title">{{ tree[0][0].department }}</div>
+        {% for level in tree %}
+        <div class="tier-container">
+            <div class="tier-title">Level {{ loop.index }}</div>
+            <div class="members-container">
+                {% for member in level %}
+                <div class="team-card">
+                    <h3>{{ member.name }}</h3>
+                    <p>{{ member.position }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

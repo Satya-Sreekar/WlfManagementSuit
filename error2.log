@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\Work\ThinkOMega\Projects\Internal\ThinkEnterprise\run.py", line 11, in <module>
+    from routes.invoice import invoice_bp
+  File "D:\Work\ThinkOMega\Projects\Internal\ThinkEnterprise\routes\invoice.py", line 5, in <module>
+    from docx import Document
+  File "C:\Users\Satya\AppData\Roaming\Python\Python312\site-packages\docx.py", line 30, in <module>
+    from exceptions import PendingDeprecationWarning
+ModuleNotFoundError: No module named 'exceptions'
